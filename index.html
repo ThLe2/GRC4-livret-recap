@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le livret du téléconseiller — TMK Performances</title>
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0; padding: 18px 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #eef7f2;
+  color: #1a1a18; line-height: 1.55; font-size: 13px;
+  min-height: 100vh;
+}
+.wrap { max-width: 980px; margin: 0 auto; }
+
+/* HEADER */
+.head {
+  background: linear-gradient(135deg, #2c7a50, #1a4a2c);
+  color: white;
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.head-logo {
+  height: 52px; flex-shrink: 0;
+  background: white;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.head-text { flex: 1; min-width: 0; }
+.head-tag {
+  display: inline-block; padding: 3px 10px;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; border-radius: 10px;
+  margin-bottom: 6px;
+}
+.head-title {
+  font-family: Georgia, serif; font-size: 26px; font-weight: 700;
+  margin: 0 0 4px; letter-spacing: -.3px;
+}
+.head-sub {
+  font-size: 13px; opacity: 0.9; margin: 0;
+}
+
+/* Bouton print */
+.print-btn-wrap {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.print-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 22px;
+  background: #7a3b8c; color: white;
+  border: 0; border-radius: 9px;
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: 0.15s;
+  letter-spacing: .3px;
+}
+.print-btn:hover {
+  background: #5a1a7a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(122,59,140,.25);
+}
+
+/* SOMMAIRE */
+.toc {
+  background: white;
+  border: 1px solid #c8dfd2;
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin-bottom: 22px;
+}
+.toc-title {
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 14px; color: #2c7a50;
+  margin-bottom: 10px;
+}
+.toc-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 14px;
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.toc-list li {
+  font-size: 12.5px;
+}
+.toc-list a {
+  color: #1a1a18;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 0;
+}
+.toc-list a:hover { color: #2c7a50; }
+.toc-num {
+  background: #f0faf5;
+  color: #2c7a50;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 11px; flex-shrink: 0;
+}
+
+/* SECTIONS */
+.section {
+  background: white;
+  border: 1px solid #c8dfd2;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+.section-head {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 22px;
+  border-bottom: 1px solid #e8efea;
+}
+.section-head.green { background: linear-gradient(90deg, #f0faf5, #f8fcfa); }
+.section-head.purple { background: linear-gradient(90deg, #f4ecf6, #faf3fc); }
+
+.section-num {
+  flex-shrink: 0;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 16px; color: white;
+}
+.section-num.green { background: #2c7a50; }
+.section-num.purple { background: #7a3b8c; }
+
+.section-title {
+  font-family: Georgia, serif; font-size: 19px; font-weight: 700;
+  color: #1a1a18; flex: 1; min-width: 0;
+  letter-spacing: -.2px;
+}
+.section-subtitle {
+  font-size: 11.5px; color: #5a6661;
+  font-style: italic;
+}
+
+.section-body { padding: 16px 22px; }
+
+/* SECTION 1 : Les 11 étapes */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+@media (max-width: 700px) {
+  .steps-grid { grid-template-columns: 1fr; }
+}
+.step-item {
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 10px 12px;
+  background: #fafcfb;
+  border: 1px solid #e8efea;
+  border-radius: 8px;
+}
+.step-item.highlight {
+  background: linear-gradient(90deg, #f4ecf6, #faf3fc);
+  border-color: #d8c8e8;
+}
+.step-num-circle {
+  background: #2c7a50; color: white;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 12px; flex-shrink: 0;
+}
+.step-item.highlight .step-num-circle { background: #7a3b8c; }
+.step-content { flex: 1; min-width: 0; }
+.step-name {
+  font-weight: 700; font-size: 12.5px; color: #1a1a18;
+  margin-bottom: 2px;
+}
+.step-item.highlight .step-name { color: #5a1a7a; }
+.step-desc {
+  font-size: 11px; color: #5a6661; font-style: italic;
+  line-height: 1.45;
+}
+
+/* SECTION 2 : Q + R + E */
+.qre-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (max-width: 700px) {
+  .qre-pillars { grid-template-columns: 1fr; }
+}
+.qre-card {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #c8dfd2;
+}
+.qre-head {
+  padding: 11px 14px;
+  color: white;
+  display: flex; align-items: center; gap: 11px;
+}
+.qre-head.q { background: #2c7a50; }
+.qre-head.r { background: #7a3b8c; }
+.qre-head.e { background: #1a4a2c; }
+.qre-letter {
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 30px; line-height: 1;
+}
+.qre-label {
+  font-family: Georgia, serif; font-size: 14px; font-weight: 700;
+}
+.qre-body {
+  padding: 11px 14px;
+  background: white;
+}
+.qre-purpose {
+  font-size: 12px; font-style: italic; color: #1a1a18;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.qre-examples {
+  font-size: 11px;
+  color: #5a6661;
+  padding-left: 0;
+  list-style: none;
+}
+.qre-examples li {
+  padding: 3px 0;
+  padding-left: 12px;
+  position: relative;
+}
+.qre-examples li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #2c7a50;
+  font-weight: 700;
+}
+
+/* SECTION 3 : CABP */
+.cabp-rows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 700px) {
+  .cabp-rows { grid-template-columns: 1fr; }
+}
+.cabp-row {
+  display: flex; gap: 11px; align-items: flex-start;
+  padding: 10px 12px;
+  background: #fafcfb;
+  border-left: 3px solid #4a9a72;
+  border-radius: 7px;
+}
+.cabp-row-letter {
+  background: #4a9a72; color: white;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.cabp-row-content { flex: 1; min-width: 0; }
+.cabp-row-name {
+  font-weight: 700; font-size: 12.5px; color: #1a4a2c;
+  margin-bottom: 2px;
+}
+.cabp-row-desc {
+  font-size: 11px; color: #5a6661;
+  line-height: 1.5;
+}
+
+/* SECTION 4 : ACCR */
+.accr-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+@media (max-width: 700px) {
+  .accr-timeline { grid-template-columns: 1fr; }
+}
+.accr-step {
+  background: white;
+  border: 1.5px solid #d8c8e8;
+  border-radius: 10px;
+  padding: 11px 12px;
+}
+.accr-step-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f4ecf6;
+}
+.accr-step-letter {
+  background: #7a3b8c; color: white;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.accr-step-name {
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 13px; color: #5a1a7a;
+}
+.accr-step-desc {
+  font-size: 11px; color: #1a1a18;
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 7px;
+}
+.accr-step-phrases {
+  font-size: 10.5px;
+  color: #2c7a50;
+  font-style: italic;
+  background: #f0faf5;
+  border-radius: 5px;
+  padding: 6px 8px;
+  line-height: 1.5;
+}
+
+/* SECTION 5 : Phrases de transition VA/VR */
+.transitions-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 700px) {
+  .transitions-block { grid-template-columns: 1fr; }
+}
+.transition-card {
+  border: 1px solid #c8dfd2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.transition-head {
+  padding: 10px 14px;
+  display: flex; align-items: center; gap: 11px;
+}
+.transition-head.va { background: #2c7a50; color: white; }
+.transition-head.vr { background: #7a3b8c; color: white; }
+.transition-badge {
+  background: rgba(255,255,255,0.18);
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.transition-title {
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 13.5px;
+}
+.transition-body { padding: 12px 14px; background: white; }
+.transition-q {
+  font-size: 11px; color: #5a6661;
+  font-style: italic;
+  margin-bottom: 9px;
+  line-height: 1.5;
+}
+.transition-phrases {
+  display: flex; flex-direction: column;
+  gap: 6px;
+}
+.transition-phrase {
+  background: #fafcfb;
+  border-left: 3px solid #4a9a72;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 12px;
+  color: #1a1a18;
+  line-height: 1.55;
+}
+.transition-card.vr .transition-phrase {
+  border-left-color: #a56ab7;
+}
+
+/* SECTION 6 : Objections classiques */
+.obj-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.obj-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 2fr;
+  gap: 14px;
+  padding: 11px 14px;
+  background: #fafcfb;
+  border: 1px solid #e8efea;
+  border-radius: 8px;
+  align-items: start;
+}
+@media (max-width: 700px) {
+  .obj-row { grid-template-columns: 1fr; gap: 6px; }
+}
+.obj-quote {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  color: #5a2a20;
+  font-weight: 700;
+  padding-right: 10px;
+  border-right: 2px solid #e8b8b3;
+}
+@media (max-width: 700px) {
+  .obj-quote { border-right: 0; border-bottom: 1px solid #e8b8b3; padding-bottom: 6px; padding-right: 0; }
+}
+.obj-reformulation {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  color: #1a1a18;
+  font-style: italic;
+  line-height: 1.55;
+}
+.obj-reformulation-label {
+  font-size: 9.5px; font-weight: 700;
+  color: #2c7a50; text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 3px;
+  font-style: normal;
+  font-family: system-ui;
+}
+
+/* Footer */
+.footer {
+  text-align: center; padding: 20px 12px 12px;
+  font-size: 11px; color: #888;
+  border-top: 1px solid #c8dfd2;
+  margin-top: 22px;
+}
+
+/* PRINT */
+@media print {
+  body {
+    background: white !important;
+    padding: 0 !important;
+    font-size: 10pt;
+  }
+  .wrap { max-width: none; padding: 6mm; }
+  .print-btn-wrap { display: none; }
+  .head, .section-head.green, .section-head.purple,
+  .section-num, .step-num-circle, .qre-head, .cabp-row,
+  .accr-step-letter, .transition-head, .transition-phrase,
+  .obj-row, .obj-quote {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .section, .qre-card, .accr-step, .transition-card, .obj-row,
+  .toc { page-break-inside: avoid; }
+  @page { margin: 8mm; size: A4; }
+  .head { padding: 14px 18px; }
+  .head-title { font-size: 18pt; }
+  .toc-list { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="head">
+    <img src="data:image/png;base64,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" alt="TMK" class="head-logo">
+    <div class="head-text">
+      <span class="head-tag">Aide-mémoire opérationnel</span>
+      <h1 class="head-title">Le livret du téléconseiller</h1>
+      <p class="head-sub">Tous vos outils du quotidien, sur 1 fichier — à garder sous les yeux pendant vos appels</p>
+    </div>
+  </div>
+
+  <!-- BOUTON PRINT -->
+  <div class="print-btn-wrap">
+    <button class="print-btn" onclick="window.print()">🖨  Imprimer / Enregistrer en PDF</button>
+  </div>
+
+  <!-- SOMMAIRE -->
+  <div class="toc">
+    <div class="toc-title">📑 Sommaire</div>
+    <ul class="toc-list">
+      <li><a href="#s1"><span class="toc-num">1</span> La structure de l'appel entrant</a></li>
+      <li><a href="#s2"><span class="toc-num">2</span> L'écoute active : Q + R + E</a></li>
+      <li><a href="#s3"><span class="toc-num">3</span> La méthode C.A.B.P.</a></li>
+      <li><a href="#s4"><span class="toc-num">4</span> La méthode A.C.C.R.</a></li>
+      <li><a href="#s5"><span class="toc-num">5</span> Phrases de transition VA / VR</a></li>
+      <li><a href="#s6"><span class="toc-num">6</span> 7 objections classiques</a></li>
+    </ul>
+  </div>
+
+  <!-- ════════ SECTION 1 : LA STRUCTURE DE L'APPEL ENTRANT ════════ -->
+  <div class="section" id="s1">
+    <div class="section-head green">
+      <div class="section-num green">1</div>
+      <div>
+        <div class="section-title">La structure de l'appel entrant</div>
+        <div class="section-subtitle">Les 11 étapes — du premier contact à la prise de congé</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num-circle">1</div>
+          <div class="step-content">
+            <div class="step-name">Prendre contact &amp; identifier le client</div>
+            <div class="step-desc">Accueil, présentation du service et identification.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-circle">2</div>
+          <div class="step-content">
+            <div class="step-name">Identifier l'objet de l'appel</div>
+            <div class="step-desc">Cerner la raison principale de l'appel.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-circle">3</div>
+          <div class="step-content">
+            <div class="step-name">Découvrir la demande du client</div>
+            <div class="step-desc">Approfondir le besoin par des questions ouvertes.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-circle">4</div>
+          <div class="step-content">
+            <div class="step-name">Reformuler la demande du client</div>
+            <div class="step-desc">Valider la compréhension avec ses propres mots.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-circle">5</div>
+          <div class="step-content">
+            <div class="step-name">Proposer une solution</div>
+            <div class="step-desc">Apporter la réponse à la demande initiale.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-circle">6</div>
+          <div class="step-content">
+            <div class="step-name">Faire une vente additionnelle</div>
+            <div class="step-desc">Proposer un produit complémentaire.</div>
+          </div>
+        </div>
+        <div class="step-item highlight">
+          <div class="step-num-circle">7</div>
+          <div class="step-content">
+            <div class="step-name">Répondre aux objections</div>
+            <div class="step-desc">Traiter les freins (méthode A.C.C.R.).</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-circle">8</div>
+          <div class="step-content">
+            <div class="step-name">Obtenir la validation du client</div>
+            <div class="step-desc">Demander explicitement l'accord.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-circle">9</div>
+          <div class="step-content">
+            <div class="step-name">Formaliser l'accord</div>
+            <div class="step-desc">Récapituler les engagements pris.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-circle">10</div>
+          <div class="step-content">
+            <div class="step-name">Vendre au rebond</div>
+            <div class="step-desc">Saisir l'opportunité d'une offre complémentaire.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num-circle">11</div>
+          <div class="step-content">
+            <div class="step-name">Prendre congé</div>
+            <div class="step-desc">Remercier et clore chaleureusement.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ SECTION 2 : ÉCOUTE ACTIVE Q + R + E ════════ -->
+  <div class="section" id="s2">
+    <div class="section-head green">
+      <div class="section-num green">2</div>
+      <div>
+        <div class="section-title">L'écoute active : Q + R + E</div>
+        <div class="section-subtitle">Le pilier de la découverte des besoins complémentaires</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="qre-pillars">
+        <div class="qre-card">
+          <div class="qre-head q">
+            <div class="qre-letter">Q</div>
+            <div class="qre-label">Questionnement</div>
+          </div>
+          <div class="qre-body">
+            <div class="qre-purpose">→ Cerner le besoin réel — au-delà de la demande exprimée.</div>
+            <ul class="qre-examples">
+              <li>« Qu'est-ce qui vous importe le plus ? »</li>
+              <li>« Comment faites-vous aujourd'hui ? »</li>
+              <li>« Plutôt X ou Y ? »</li>
+              <li>« C'est-à-dire ? »</li>
+            </ul>
+          </div>
+        </div>
+        <div class="qre-card">
+          <div class="qre-head r">
+            <div class="qre-letter">R</div>
+            <div class="qre-label">Reformulation</div>
+          </div>
+          <div class="qre-body">
+            <div class="qre-purpose">→ Prouver qu'on a entendu et vérifier qu'on a compris.</div>
+            <ul class="qre-examples">
+              <li>« Si je comprends bien… »</li>
+              <li>« Si je vous entends bien… »</li>
+              <li>« Donc, vous me dites que… »</li>
+              <li>« …c'est bien ça ? »</li>
+            </ul>
+          </div>
+        </div>
+        <div class="qre-card">
+          <div class="qre-head e">
+            <div class="qre-letter">E</div>
+            <div class="qre-label">Empathie</div>
+          </div>
+          <div class="qre-body">
+            <div class="qre-purpose">→ Valider l'émotion — reconnaître le ressenti sans juger.</div>
+            <ul class="qre-examples">
+              <li>« Je comprends parfaitement. »</li>
+              <li>« Vos craintes sont légitimes. »</li>
+              <li>« C'est tout à fait naturel. »</li>
+              <li>Voix posée, silences respectés.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ SECTION 3 : CABP ════════ -->
+  <div class="section" id="s3">
+    <div class="section-head green">
+      <div class="section-num green">3</div>
+      <div>
+        <div class="section-title">La méthode C.A.B.P.</div>
+        <div class="section-subtitle">Pour structurer un argumentaire qui parle au client</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="cabp-rows">
+        <div class="cabp-row">
+          <div class="cabp-row-letter">C</div>
+          <div class="cabp-row-content">
+            <div class="cabp-row-name">Caractéristique</div>
+            <div class="cabp-row-desc">Ce que le produit / service <strong>EST</strong>. Description factuelle.</div>
+          </div>
+        </div>
+        <div class="cabp-row">
+          <div class="cabp-row-letter">A</div>
+          <div class="cabp-row-content">
+            <div class="cabp-row-name">Avantage</div>
+            <div class="cabp-row-desc">Ce que le produit <strong>FAIT</strong>. Ce que cette caractéristique permet de faire.</div>
+          </div>
+        </div>
+        <div class="cabp-row">
+          <div class="cabp-row-letter">B</div>
+          <div class="cabp-row-content">
+            <div class="cabp-row-name">Bénéfice</div>
+            <div class="cabp-row-desc">Ce que le client <strong>GAGNE</strong> personnellement (sécurité, économie, confort, fierté…).</div>
+          </div>
+        </div>
+        <div class="cabp-row">
+          <div class="cabp-row-letter">P</div>
+          <div class="cabp-row-content">
+            <div class="cabp-row-name">Preuve</div>
+            <div class="cabp-row-desc">Ce qui rend l'argumentation <strong>CRÉDIBLE</strong> (chiffre, témoignage, garantie, démonstration).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ SECTION 4 : ACCR ════════ -->
+  <div class="section" id="s4">
+    <div class="section-head purple">
+      <div class="section-num purple">4</div>
+      <div>
+        <div class="section-title">La méthode A.C.C.R.</div>
+        <div class="section-subtitle">Pour transformer une objection en opportunité — 4 étapes</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="accr-timeline">
+        <div class="accr-step">
+          <div class="accr-step-head">
+            <div class="accr-step-letter">A</div>
+            <div class="accr-step-name">Accepter</div>
+          </div>
+          <div class="accr-step-desc">Accueillir l'objection avec calme et sérénité. Aller dans le sens du client. <strong>Surtout pas d'ironie.</strong></div>
+          <div class="accr-step-phrases">« Vos craintes sont légitimes. »<br>« C'est tout à fait naturel. »</div>
+        </div>
+        <div class="accr-step">
+          <div class="accr-step-head">
+            <div class="accr-step-letter">C</div>
+            <div class="accr-step-name">Creuser</div>
+          </div>
+          <div class="accr-step-desc">Reprendre l'initiative par <strong>des questions</strong>. Cibler le vrai fond du problème.</div>
+          <div class="accr-step-phrases">« Qu'est-ce qui vous inquiète le plus ? »<br>« Sur quels critères évaluez-vous… ? »</div>
+        </div>
+        <div class="accr-step">
+          <div class="accr-step-head">
+            <div class="accr-step-letter">C</div>
+            <div class="accr-step-name">Comprendre</div>
+          </div>
+          <div class="accr-step-desc">Reformuler avec ses propres mots. Créer validation + empathie.</div>
+          <div class="accr-step-phrases">« Si je vous entends bien… »<br>« C'est bien ça ? »</div>
+        </div>
+        <div class="accr-step">
+          <div class="accr-step-head">
+            <div class="accr-step-letter">R</div>
+            <div class="accr-step-name">Répondre</div>
+          </div>
+          <div class="accr-step-desc">Réponse claire et <strong>assertive</strong>. Démontrer la valeur sans agressivité ni faiblesse.</div>
+          <div class="accr-step-phrases">« Je vous garantis que… »<br>« Voilà précisément ce que… »</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ SECTION 5 : PHRASES TRANSITION VA / VR ════════ -->
+  <div class="section" id="s5">
+    <div class="section-head green">
+      <div class="section-num green">5</div>
+      <div>
+        <div class="section-title">Phrases de transition VA / VR</div>
+        <div class="section-subtitle">Comment introduire la vente complémentaire avec fluidité</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="transitions-block">
+        <div class="transition-card">
+          <div class="transition-head va">
+            <div class="transition-badge">V.A.</div>
+            <div class="transition-title">Vente additionnelle</div>
+          </div>
+          <div class="transition-body">
+            <div class="transition-q">→ Vente d'un produit <strong>complémentaire</strong> à celui acheté. <em>« Qu'est-ce qui est indispensable / qui rend l'utilisation optimale ? »</em></div>
+            <div class="transition-phrases">
+              <div class="transition-phrase">« Je peux vous proposer Madame un petit chemisier qui irait parfaitement avec votre jupe. »</div>
+              <div class="transition-phrase">« On regarde ensemble ? Qu'en pensez-vous ? »</div>
+              <div class="transition-phrase">« Au passage, j'aimerais attirer votre attention sur… »</div>
+            </div>
+          </div>
+        </div>
+        <div class="transition-card vr">
+          <div class="transition-head vr">
+            <div class="transition-badge">V.R.</div>
+            <div class="transition-title">Vente au rebond</div>
+          </div>
+          <div class="transition-body">
+            <div class="transition-q">→ Profiter du contact pour évoquer <strong>une offre commerciale différente</strong> de la demande initiale.</div>
+            <div class="transition-phrases">
+              <div class="transition-phrase">« Comment faites-vous aujourd'hui pour… ? »</div>
+              <div class="transition-phrase">« Et vous n'avez rien prévu pour… ? »</div>
+              <div class="transition-phrase">« Je vous dis cela parce qu'aujourd'hui vous pouvez profiter de… »</div>
+              <div class="transition-phrase">« Et si je vous permettais de… ? Est-ce que ce serait mieux pour vous ? »</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ SECTION 6 : 7 OBJECTIONS CLASSIQUES ════════ -->
+  <div class="section" id="s6">
+    <div class="section-head purple">
+      <div class="section-num purple">6</div>
+      <div>
+        <div class="section-title">7 objections classiques + reformulations modèles</div>
+        <div class="section-subtitle">Les phrases-types pour ouvrir le dialogue plutôt que le fermer</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="obj-list">
+        <div class="obj-row">
+          <div class="obj-quote">« C'est trop cher »</div>
+          <div>
+            <div class="obj-reformulation-label">Reformulation</div>
+            <div class="obj-reformulation">« Si je vous entends bien, le tarif vous semble élevé par rapport au budget que vous aviez en tête ou au gain que vous espérez. C'est bien ça ? »</div>
+          </div>
+        </div>
+        <div class="obj-row">
+          <div class="obj-quote">« J'ai déjà du stock »</div>
+          <div>
+            <div class="obj-reformulation-label">Reformulation</div>
+            <div class="obj-reformulation">« Si je comprends bien, votre rayon est déjà bien fourni et vous ne voyez pas de place immédiate pour un nouveau référencement. C'est bien ça ? »</div>
+          </div>
+        </div>
+        <div class="obj-row">
+          <div class="obj-quote">« Je n'ai pas la clientèle pour ce genre de produit »</div>
+          <div>
+            <div class="obj-reformulation-label">Reformulation</div>
+            <div class="obj-reformulation">« Si je vous entends bien, vous estimez que votre clientèle actuelle ne serait pas réceptive à ce type de produit. C'est bien ça ? »</div>
+          </div>
+        </div>
+        <div class="obj-row">
+          <div class="obj-quote">« Je travaille avec votre concurrent »</div>
+          <div>
+            <div class="obj-reformulation-label">Reformulation</div>
+            <div class="obj-reformulation">« Si je comprends bien, vous avez une relation établie avec un autre fournisseur, et la solution actuelle vous convient sur l'essentiel. C'est bien ça ? »</div>
+          </div>
+        </div>
+        <div class="obj-row">
+          <div class="obj-quote">« J'ai tout ce qu'il me faut »</div>
+          <div>
+            <div class="obj-reformulation-label">Reformulation</div>
+            <div class="obj-reformulation">« Si je vous entends bien, vous estimez que votre offre actuelle couvre déjà l'ensemble des besoins de vos clients. C'est bien ça ? »</div>
+          </div>
+        </div>
+        <div class="obj-row">
+          <div class="obj-quote">« Je ne suis pas convaincu de votre produit »</div>
+          <div>
+            <div class="obj-reformulation-label">Reformulation</div>
+            <div class="obj-reformulation">« Si je comprends bien, quelque chose dans le produit ne correspond pas à ce que vous attendiez — un point précis vous chiffonne. C'est bien ça ? »</div>
+          </div>
+        </div>
+        <div class="obj-row">
+          <div class="obj-quote">« J'ai des invendus dans une marque concurrente »</div>
+          <div>
+            <div class="obj-reformulation-label">Reformulation</div>
+            <div class="obj-reformulation">« Si je vous entends bien, vous avez du stock qui ne tourne pas chez un concurrent, ce qui rend délicat le référencement d'une nouvelle marque tant que ce problème n'est pas résolu. C'est bien ça ? »</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>TMK Performances</strong> · Module GRC · Le livret du téléconseiller<br>
+    <span style="opacity:0.7">À garder sous les yeux pendant vos premiers appels</span>
+  </div>
+
+</div>
+</body>
+</html>
